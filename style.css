@@ -1464,9 +1464,47 @@ body {
   backdrop-filter: blur(10px);
 }
 
+/* Social link hover effects with brand colors */
 .social-link:hover {
   transform: translateY(-3px);
   background: var(--color-primary);
+  color: white;
+}
+
+/* GitHub - Dark gray/black */
+.social-link[href*="github"]:hover {
+  background: #333333;
+  color: white;
+}
+
+/* LinkedIn - LinkedIn blue */
+.social-link[href*="linkedin"]:hover {
+  background: #0077b5;
+  color: white;
+}
+
+/* Discord - Discord blurple */
+.social-link[href*="discord"]:hover {
+  background: #5865f2;
+  color: white;
+}
+
+/* Twitter/X - Twitter blue */
+.social-link[href*="x.com"]:hover,
+.social-link[href*="twitter"]:hover {
+  background: #1da1f2;
+  color: white;
+}
+
+/* Instagram - Instagram gradient (using pink as fallback) */
+.social-link[href*="instagram"]:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: white;
+}
+
+/* Facebook - Facebook blue */
+.social-link[href*="facebook"]:hover {
+  background: #1877f2;
   color: white;
 }
 
