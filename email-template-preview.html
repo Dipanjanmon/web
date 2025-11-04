@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template Preview</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            margin: 0;
+        }
+        .preview-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .template-selector {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .template-btn {
+            background: #21808d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 0 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .template-btn:hover {
+            background: #32b8c6;
+            transform: translateY(-2px);
+        }
+        .template-btn.active {
+            background: #32b8c6;
+        }
+        .preview-frame {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .iframe-container {
+            height: 600px;
+            overflow-y: auto;
+        }
+        h1 {
+            color: #21808d;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .template-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #21808d;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <h1>📧 Email Template Preview</h1>
+        <p class="subtitle">Preview your contact form email templates before using them in EmailJS</p>
+        
+        <div class="template-info">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Click on the templates below to preview them</li>
+                <li>Choose your favorite design</li>
+                <li>Copy the HTML code from email-templates.md</li>
+                <li>Paste it into your EmailJS template editor</li>
+                <li>Update the subject line and test!</li>
+            </ol>
+        </div>
+        
+        <div class="template-selector">
+            <button class="template-btn active" onclick="showTemplate(1)">
+                Modern Professional
+            </button>
+            <button class="template-btn" onclick="showTemplate(2)">
+                Minimal Clean
+            </button>
+            <button class="template-btn" onclick="showTemplate(3)">
+                Professional Card
+            </button>
+        </div>
+        
+        <div class="preview-frame">
+            <div class="iframe-container" id="templatePreview">
+                <!-- Template content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for preview
+        const sampleData = {
+            from_name: "John Smith",
+            from_email: "john.smith@example.com",
+            subject: "Exciting Project Collaboration Opportunity",
+            message: "Hi Dipanjan,\\n\\nI came across your portfolio and I'm really impressed with your work! I'm particularly interested in your full-stack development projects.\\n\\nI have an exciting opportunity for a web application project that I think would be perfect for your skills. Would you be available for a quick call this week to discuss the details?\\n\\nLooking forward to hearing from you!\\n\\nBest regards,\\nJohn",
+            sent_at: "Monday, November 4, 2025 at 2:30 PM EST"
+        };
+
+        const templates = {
+            1: `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>New Portfolio Contact</title>
+                </head>
+                <body style="margin: 0; padding: 20px; font-family: 'Inter', 'Segoe UI', sans-serif; background-color: #f8fafc; line-height: 1.6;">
+                    
+                    <!-- Main Container -->
+                    <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                        
+                        <!-- Header -->
+                        <div style="background: linear-gradient(135deg, #21808d 0%, #32b8c6 100%); padding: 40px 30px; text-align: center; position: relative;">
+                            <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700; position: relative; z-index: 1;">
+                                💼 New Portfolio Contact
+                            </h1>
+                            <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0; font-size: 16px; position: relative; z-index: 1;">
+                                Someone wants to connect with you!
+                            </p>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div style="padding: 40px 30px;">
+                            
+                            <!-- Contact Info Card -->
+                            <div style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 12px; padding: 25px; margin-bottom: 30px; border-left: 4px solid #21808d;">
+                                <h2 style="color: #21808d; margin: 0 0 20px 0; font-size: 18px; font-weight: 600;">
+                                    👤 Contact Information
+                                </h2>
+                                
+                                <div style="display: grid; gap: 15px;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #21808d, #32b8c6); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                            <span style="color: white; font-size: 16px;">👤</span>
+                                        </div>
+                                        <div>
+                                            <strong style="color: #1e293b; font-size: 16px;">${sampleData.from_name}</strong>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #21808d, #32b8c6); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                            <span style="color: white; font-size: 16px;">📧</span>
+                                        </div>
+                                        <div>
+                                            <a href="mailto:${sampleData.from_email}" style="color: #21808d; text-decoration: none; font-weight: 500; font-size: 16px;">${sampleData.from_email}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Subject -->
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="color: #21808d; margin: 0 0 15px 0; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                                    🎯 Subject
+                                </h3>
+                                <div style="background: #f1f5f9; border-radius: 8px; padding: 20px; border-left: 3px solid #32b8c6;">
+                                    <p style="margin: 0; color: #334155; font-size: 16px; font-weight: 500;">${sampleData.subject}</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Message -->
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="color: #21808d; margin: 0 0 15px 0; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                                    💬 Message
+                                </h3>
+                                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                                    <p style="margin: 0; color: #475569; font-size: 15px; line-height: 1.7; white-space: pre-wrap;">${sampleData.message}</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 12px; padding: 25px; text-align: center; margin-bottom: 25px;">
+                                <h4 style="color: #21808d; margin: 0 0 20px 0; font-size: 16px; font-weight: 600;">Quick Actions</h4>
+                                
+                                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                                    <a href="mailto:${sampleData.from_email}?subject=Re: ${sampleData.subject}" style="background: linear-gradient(135deg, #21808d, #32b8c6); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(33, 128, 141, 0.3);">
+                                        📧 Reply Directly
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Footer -->
+                        <div style="background: #f8fafc; padding: 25px 30px; text-align: center; border-top: 1px solid #e2e8f0;">
+                            <p style="margin: 0 0 10px 0; color: #64748b; font-size: 14px;">
+                                📅 Received: <strong>${sampleData.sent_at}</strong>
+                            </p>
+                            <p style="margin: 0; color: #94a3b8; font-size: 13px;">
+                                This message was sent from your portfolio website contact form.<br>
+                                <strong>dipanajnmon09@gmail.com</strong>
+                            </p>
+                        </div>
+                    </div>
+                    
+                </body>
+                </html>
+            `,
+            2: `
+                <!DOCTYPE html>
+                <html>
+                <body style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+                    
+                    <div style="border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
+                        
+                        <!-- Header -->
+                        <div style="background: #21808d; color: white; padding: 30px; text-align: center;">
+                            <h1 style="margin: 0; font-size: 24px;">New Contact Message</h1>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div style="padding: 30px;">
+                            
+                            <div style="margin-bottom: 25px;">
+                                <h3 style="color: #21808d; margin: 0 0 10px 0;">Contact Details</h3>
+                                <p style="margin: 5px 0;"><strong>Name:</strong> ${sampleData.from_name}</p>
+                                <p style="margin: 5px 0;"><strong>Email:</strong> <a href="mailto:${sampleData.from_email}" style="color: #21808d;">${sampleData.from_email}</a></p>
+                            </div>
+                            
+                            <div style="margin-bottom: 25px;">
+                                <h3 style="color: #21808d; margin: 0 0 10px 0;">Subject</h3>
+                                <p style="background: #f5f5f5; padding: 15px; border-radius: 5px; margin: 0;">${sampleData.subject}</p>
+                            </div>
+                            
+                            <div style="margin-bottom: 25px;">
+                                <h3 style="color: #21808d; margin: 0 0 10px 0;">Message</h3>
+                                <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; border-left: 4px solid #21808d;">
+                                    <p style="margin: 0; white-space: pre-wrap;">${sampleData.message}</p>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 30px;">
+                                <a href="mailto:${sampleData.from_email}?subject=Re: ${sampleData.subject}" style="background: #21808d; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold;">Reply to ${sampleData.from_name}</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Footer -->
+                        <div style="background: #f5f5f5; padding: 15px; text-align: center; font-size: 12px; color: #666;">
+                            Sent from your portfolio website | ${sampleData.sent_at}
+                        </div>
+                    </div>
+                    
+                </body>
+                </html>
+            `,
+            3: `
+                <!DOCTYPE html>
+                <html>
+                <body style="font-family: 'Inter', sans-serif; background: #f4f4f4; margin: 0; padding: 20px;">
+                    
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        
+                        <!-- Business Card Style Header -->
+                        <div style="background: white; border-radius: 12px 12px 0 0; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-bottom: 3px solid #21808d;">
+                            <div style="text-align: center;">
+                                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #21808d, #32b8c6); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-size: 32px; font-weight: bold;">${sampleData.from_name.charAt(0)}</span>
+                                </div>
+                                <h1 style="margin: 0 0 10px 0; color: #21808d; font-size: 24px;">New Contact Request</h1>
+                                <p style="margin: 0; color: #666; font-size: 16px;">From your portfolio website</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Card -->
+                        <div style="background: white; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                            
+                            <div style="border: 2px dashed #21808d; border-radius: 8px; padding: 25px; margin-bottom: 25px; background: #f8fcfd;">
+                                <h2 style="color: #21808d; margin: 0 0 15px 0; font-size: 18px;">Contact Information</h2>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 8px 0; color: #666; font-weight: bold; width: 80px;">Name:</td>
+                                        <td style="padding: 8px 0; color: #333;">${sampleData.from_name}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px 0; color: #666; font-weight: bold;">Email:</td>
+                                        <td style="padding: 8px 0;"><a href="mailto:${sampleData.from_email}" style="color: #21808d; text-decoration: none;">${sampleData.from_email}</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px 0; color: #666; font-weight: bold;">Subject:</td>
+                                        <td style="padding: 8px 0; color: #333; font-weight: 500;">${sampleData.subject}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            
+                            <h3 style="color: #21808d; margin: 0 0 15px 0; font-size: 18px;">Message</h3>
+                            <div style="background: #f9f9f9; border-left: 4px solid #32b8c6; padding: 20px; margin-bottom: 25px; border-radius: 0 8px 8px 0;">
+                                <p style="margin: 0; color: #333; line-height: 1.6; white-space: pre-wrap;">${sampleData.message}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Footer -->
+                        <div style="background: #21808d; color: white; padding: 25px; border-radius: 0 0 12px 12px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                            <p style="margin: 0 0 15px 0; font-size: 16px;">Ready to respond?</p>
+                            <a href="mailto:${sampleData.from_email}?subject=Re: ${sampleData.subject}" style="background: white; color: #21808d; padding: 12px 30px; text-decoration: none; border-radius: 25px; font-weight: bold; display: inline-block;">Reply Now</a>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p style="color: #999; font-size: 12px; margin: 0;">Received at ${sampleData.sent_at} from dipanajnmon09@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                </body>
+                </html>
+            `
+        };
+
+        function showTemplate(templateNum) {
+            // Update active button
+            document.querySelectorAll('.template-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show template
+            document.getElementById('templatePreview').innerHTML = templates[templateNum];
+        }
+
+        // Show first template by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showTemplate(1);
+        });
+    </script>
+</body>
+</html>

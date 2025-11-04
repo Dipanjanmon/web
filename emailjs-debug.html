@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailJS Debug Tool</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #21808d;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus {
+            border-color: #21808d;
+            outline: none;
+            box-shadow: 0 0 10px rgba(33, 128, 141, 0.2);
+        }
+        .btn {
+            background: #21808d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #32b8c6;
+            transform: translateY(-2px);
+        }
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .test-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #21808d;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .debug-log {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .config-section {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+        }
+        .step h4 {
+            margin: 0 0 10px 0;
+            color: #21808d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐛 EmailJS Debug Tool</h1>
+        
+        <div class="config-section">
+            <h3>⚙️ Configuration Steps</h3>
+            <div class="step">
+                <h4>Step 1: Get Your EmailJS Credentials</h4>
+                <p>1. Go to <a href="https://emailjs.com/admin" target="_blank">EmailJS Dashboard</a></p>
+                <p>2. Go to "Integration" → Copy your <strong>Public Key</strong></p>
+                <p>3. Go to "Email Services" → Note your <strong>Service ID</strong></p>
+                <p>4. Go to "Email Templates" → Note your <strong>Template ID</strong></p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Test Configuration</h3>
+            
+            <div class="form-group">
+                <label>Public Key:</label>
+                <input type="text" id="publicKey" value="fIfGGKhryP6owzDsX" placeholder="Your EmailJS Public Key">
+            </div>
+            
+            <div class="form-group">
+                <label>Service ID:</label>
+                <input type="text" id="serviceId" value="service_ig66c8g" placeholder="Your EmailJS Service ID (update if you created new one)">
+            </div>
+            
+            <div class="form-group">
+                <label>Template ID:</label>
+                <input type="text" id="templateId" value="template_qhx75ib" placeholder="Your EmailJS Template ID">
+            </div>
+            
+            <button class="btn" onclick="testConnection()">🔍 Test Connection</button>
+            <button class="btn" onclick="sendTestEmail()">📧 Send Test Email</button>
+            <button class="btn" onclick="clearLog()">🧹 Clear Log</button>
+        </div>
+
+        <div class="test-section">
+            <h3>📧 Test Email Form</h3>
+            
+            <div class="form-group">
+                <label>From Name:</label>
+                <input type="text" id="testName" value="Test User" placeholder="Your name">
+            </div>
+            
+            <div class="form-group">
+                <label>From Email:</label>
+                <input type="email" id="testEmail" value="test@example.com" placeholder="Your email">
+            </div>
+            
+            <div class="form-group">
+                <label>Subject:</label>
+                <input type="text" id="testSubject" value="EmailJS Test Message" placeholder="Subject">
+            </div>
+            
+            <div class="form-group">
+                <label>Message:</label>
+                <textarea id="testMessage" rows="4" placeholder="Your test message">This is a test message from the EmailJS debug tool. If you receive this, your configuration is working correctly!</textarea>
+            </div>
+        </div>
+
+        <div id="statusContainer"></div>
+        
+        <div class="test-section">
+            <h3>📋 Debug Log</h3>
+            <div id="debugLog" class="debug-log">Ready to test...\n</div>
+        </div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const debugLog = document.getElementById('debugLog');
+            const timestamp = new Date().toLocaleTimeString();
+            debugLog.textContent += `[${timestamp}] ${message}\n`;
+            debugLog.scrollTop = debugLog.scrollHeight;
+            
+            console.log(message);
+        }
+
+        function showStatus(message, type) {
+            const container = document.getElementById('statusContainer');
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            container.appendChild(statusDiv);
+            
+            setTimeout(() => {
+                statusDiv.remove();
+            }, 5000);
+        }
+
+        function clearLog() {
+            document.getElementById('debugLog').textContent = 'Log cleared...\n';
+        }
+
+        async function testConnection() {
+            log('🔍 Testing EmailJS connection...');
+            
+            const publicKey = document.getElementById('publicKey').value;
+            const serviceId = document.getElementById('serviceId').value;
+            const templateId = document.getElementById('templateId').value;
+            
+            if (!publicKey || !serviceId || !templateId) {
+                showStatus('❌ Please fill in all configuration fields', 'error');
+                log('❌ Missing configuration fields');
+                return;
+            }
+            
+            try {
+                // Check if EmailJS is loaded
+                if (typeof emailjs === 'undefined') {
+                    throw new Error('EmailJS library not loaded');
+                }
+                
+                log('✅ EmailJS library loaded successfully');
+                
+                // Initialize EmailJS
+                emailjs.init(publicKey);
+                log('✅ EmailJS initialized with public key: ' + publicKey);
+                
+                showStatus('✅ EmailJS connection test passed!', 'success');
+                log('✅ Connection test completed successfully');
+                
+            } catch (error) {
+                log('❌ Connection test failed: ' + error.message);
+                showStatus('❌ Connection test failed: ' + error.message, 'error');
+            }
+        }
+
+        async function sendTestEmail() {
+            log('📧 Sending test email...');
+            
+            const publicKey = document.getElementById('publicKey').value;
+            const serviceId = document.getElementById('serviceId').value;
+            const templateId = document.getElementById('templateId').value;
+            
+            const name = document.getElementById('testName').value;
+            const email = document.getElementById('testEmail').value;
+            const subject = document.getElementById('testSubject').value;
+            const message = document.getElementById('testMessage').value;
+            
+            if (!publicKey || !serviceId || !templateId) {
+                showStatus('❌ Please configure EmailJS settings first', 'error');
+                return;
+            }
+            
+            if (!name || !email || !subject || !message) {
+                showStatus('❌ Please fill in all email fields', 'error');
+                return;
+            }
+            
+            try {
+                // Initialize EmailJS
+                emailjs.init(publicKey);
+                log('📤 Initializing EmailJS with key: ' + publicKey);
+                
+                const templateParams = {
+                    from_name: name,
+                    from_email: email,
+                    subject: subject,
+                    message: message,
+                    to_email: "dipanajnmon09@gmail.com",
+                    sent_at: new Date().toLocaleString()
+                };
+                
+                log('📤 Sending email with params: ' + JSON.stringify(templateParams, null, 2));
+                log('📤 Using Service ID: ' + serviceId);
+                log('📤 Using Template ID: ' + templateId);
+                
+                const response = await emailjs.send(serviceId, templateId, templateParams);
+                
+                log('✅ Email sent successfully! Response: ' + JSON.stringify(response, null, 2));
+                showStatus('✅ Test email sent successfully! Check your Gmail.', 'success');
+                
+            } catch (error) {
+                log('❌ Failed to send email: ' + error.message);
+                log('❌ Error details: ' + JSON.stringify(error, null, 2));
+                
+                let errorMessage = 'Failed to send test email: ';
+                if (error.status === 400) {
+                    errorMessage += 'Invalid request. Check your template configuration.';
+                } else if (error.status === 401) {
+                    errorMessage += 'Authentication failed. Check your public key.';
+                } else if (error.status === 404) {
+                    errorMessage += 'Service or template not found. Check your IDs.';
+                } else {
+                    errorMessage += error.message;
+                }
+                
+                showStatus('❌ ' + errorMessage, 'error');
+            }
+        }
+
+        // Auto-test connection on page load
+        window.addEventListener('load', () => {
+            log('🚀 EmailJS Debug Tool loaded');
+            setTimeout(testConnection, 1000);
+        });
+    </script>
+</body>
+</html>
