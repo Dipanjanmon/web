@@ -5632,30 +5632,37 @@ textarea.form-control {
   }
 
   /* Experience Section Mobile */
+  /* Experience Section Mobile */
   .experience__container {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
+    padding: 0 1rem; /* add horizontal padding to avoid edge collisions */
   }
 
   .experience__timeline {
-    padding-left: 1rem;
+    padding-left: 0.6rem;
   }
 
   .experience__timeline::before {
-    left: 0;
+    left: 18px; /* keep the vertical line slightly inset to avoid overflow */
     width: 2px;
   }
 
+  /* Make each timeline item use internal left padding instead of negative margins
+     to avoid horizontal scrolling on small screens. */
   .timeline-item {
-    margin-left: 1rem;
-    margin-bottom: 2rem;
+    margin-left: 0;
+    margin-bottom: 1.6rem;
+    padding-left: 3.2rem; /* reserve space for marker */
   }
 
   .timeline-marker {
-    left: -2rem;
+    left: 0; /* align marker inside the padded area */
+    transform: translateX(-50%);
     width: 40px;
     height: 40px;
     top: 1rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
   }
 
   .timeline-icon {
@@ -5664,8 +5671,9 @@ textarea.form-control {
   }
 
   .timeline-content {
-    padding: 1.5rem;
-    border-radius: 16px;
+    padding: 1.25rem;
+    border-radius: 14px;
+    overflow: visible;
   }
 
   .timeline-title {
@@ -6487,5 +6495,47 @@ textarea.form-control {
   .dot-light:nth-child(3n),
   .dot-light:nth-child(7n) {
     animation-name: dotPulse;
+  }
+}
+
+/* Extra small-screen tweaks specifically for the Experience timeline */
+@media (max-width: 480px) {
+  .experience__container {
+    padding: 0 0.75rem;
+    gap: 1rem;
+  }
+
+  .timeline-item {
+    padding-left: 2.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .timeline-marker {
+    width: 36px;
+    height: 36px;
+    top: 0.8rem;
+  }
+
+  .timeline-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .timeline-title {
+    font-size: 1.05rem;
+  }
+
+  .timeline-content {
+    padding: 0.9rem;
+    border-radius: 12px;
+  }
+
+  .summary__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .experience {
+    overflow-x: hidden; /* prevent any accidental horizontal scroll from the timeline */
   }
 }
